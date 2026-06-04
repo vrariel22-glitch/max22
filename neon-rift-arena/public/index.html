@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08091a" />
+  <title>Neon Rift Arena</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/assets/favicon.svg" />
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-logo">NEON<span>RIFT</span></div>
+    <div class="boot-bar"><i></i></div>
+    <p>Sincronizando grietas, bots y sala online...</p>
+  </div>
+
+  <main id="app" class="app hidden">
+    <section id="loginScreen" class="screen login-screen active">
+      <div class="hero-bg"></div>
+      <div class="login-card glass">
+        <div class="brand-row">
+          <div class="mark">NR</div>
+          <div><h1>Neon Rift Arena</h1><p>arena RPG online con salas, amigos, bots y progreso largo</p></div>
+        </div>
+        <label>Nombre de jugador
+          <input id="loginName" maxlength="18" placeholder="Tu nick" autocomplete="nickname" />
+        </label>
+        <div class="class-picker" id="classPicker"></div>
+        <button id="loginBtn" class="primary big">Entrar al Hub</button>
+        <p class="fine">Progreso, amigos y ajustes se guardan localmente en tu navegador. El servidor sincroniza salas y partidas.</p>
+      </div>
+      <aside class="patch-card glass">
+        <h2>Temporada 1: Rift Rush</h2>
+        <ul>
+          <li>4 clases, 4 mapas, 80 niveles de pase local.</li>
+          <li>Salas públicas/privadas con bots que llenan el combate.</li>
+          <li>Misiones diarias, logros, chat, ranking y atajos.</li>
+          <li>Deploy directo: GitHub + Render, sin base de datos.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="hubScreen" class="screen hub-screen">
+      <header class="topbar glass">
+        <div class="brand-mini"><b>NEON</b><span>RIFT</span></div>
+        <nav>
+          <button data-tab="play" class="tab active">Jugar</button>
+          <button data-tab="progress" class="tab">Progreso</button>
+          <button data-tab="friends" class="tab">Amigos</button>
+          <button data-tab="settings" class="tab">Config</button>
+          <button data-tab="guide" class="tab">Guía</button>
+        </nav>
+        <div class="profile-chip"><span id="onlineDot"></span><b id="profileName">Piloto</b><small id="profileLevel">Lv. 1</small></div>
+      </header>
+
+      <div class="hub-grid">
+        <section class="panel play-panel glass hub-tab active" data-panel="play">
+          <div class="panel-title"><div><h2>Salas Online</h2><p>Creá, unite, copiá código o jugá con bots.</p></div><button id="refreshRooms" class="ghost">Actualizar</button></div>
+          <div class="quick-actions">
+            <button id="quickPlay" class="primary">Partida rápida</button>
+            <button id="createRoomOpen" class="secondary">Crear sala</button>
+            <input id="roomCodeInput" placeholder="CÓDIGO" maxlength="6" />
+            <button id="joinCode" class="secondary">Unirse</button>
+          </div>
+          <div id="roomsList" class="cards-list"></div>
+        </section>
+
+        <section class="panel glass hub-tab" data-panel="progress">
+          <div class="panel-title"><div><h2>Progreso de Temporada</h2><p>Mucho contenido: misiones, rangos, contratos y desbloqueos.</p></div></div>
+          <div class="progress-hero">
+            <div><h3 id="rankTitle">Rango Cobre I</h3><p id="rankLine">0 XP</p></div>
+            <div class="level-ring"><span id="levelNum">1</span><small>Nivel</small></div>
+          </div>
+          <div class="bar"><i id="xpBar"></i></div>
+          <h3>Misiones activas</h3>
+          <div id="quests" class="quest-grid"></div>
+          <h3>Logros desbloqueables</h3>
+          <div id="achievements" class="cards-list compact"></div>
+        </section>
+
+        <section class="panel glass hub-tab" data-panel="friends">
+          <div class="panel-title"><div><h2>Amigos y jugadores online</h2><p>Agregá nombres, invitá a sala y mantené tu lista local.</p></div></div>
+          <div class="friend-tools">
+            <input id="friendNameInput" placeholder="Nombre de amigo" maxlength="18" />
+            <button id="addFriendBtn" class="secondary">Añadir</button>
+          </div>
+          <div class="two-cols">
+            <div><h3>Mis amigos</h3><div id="friendList" class="cards-list compact"></div></div>
+            <div><h3>Online ahora</h3><div id="onlineList" class="cards-list compact"></div></div>
+          </div>
+        </section>
+
+        <section class="panel glass hub-tab" data-panel="settings">
+          <div class="panel-title"><div><h2>Configuración completa</h2><p>Gráficos, sonido, accesibilidad y atajos.</p></div><button id="resetSettings" class="ghost">Reset</button></div>
+          <div class="settings-grid" id="settingsGrid"></div>
+          <h3>Atajos</h3>
+          <div id="keybindGrid" class="keybind-grid"></div>
+        </section>
+
+        <section class="panel glass hub-tab" data-panel="guide">
+          <div class="panel-title"><div><h2>Guía rápida</h2><p>Todo lo que hay para pasar el juego largo.</p></div></div>
+          <div class="guide-copy">
+            <h3>Objetivo</h3><p>Capturá zonas, eliminá drones, juntá cristales y abrí portales. Cada ronda sube la dificultad y el target.</p>
+            <h3>Clases</h3><p>Vanguard aguanta, Striker corre y dispara rápido, Ranger pega fuerte a distancia, Bulwark cura y domina zonas.</p>
+            <h3>Contenido largo</h3><p>El juego trae 80 niveles de pase local, contratos generados, logros, rankings de sala y progresión por clase. Completar todo jugando casual puede llevar semanas.</p>
+            <h3>Atajos principales</h3><p>WASD mover, mouse apuntar, click disparar, Shift sprint, Espacio dash, Q habilidad, R recargar, Tab ranking, Enter chat, Esc menú.</p>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <div class="mini-panel glass"><h3>Crear sala</h3><label>Nombre <input id="roomName" maxlength="26" /></label><label>Mapa <select id="mapSelect"></select></label><label>Modo <select id="modeSelect"><option value="rift">Rift Rush</option><option value="survival">Supervivencia</option><option value="ranked">Ranked local</option><option value="casual">Casual</option></select></label><label>Jugadores <input id="maxPlayers" type="range" min="2" max="10" value="8" /><span id="maxPlayersLabel">8</span></label><button id="createRoomBtn" class="primary full">Crear y entrar</button></div>
+          <div class="mini-panel glass"><h3>Estado servidor</h3><p id="serverState">Conectando...</p><p id="friendCode">Código amigo: ---</p></div>
+          <div class="mini-panel glass"><h3>Contrato recomendado</h3><p id="contractTip">Capturá 5 zonas en una sola sesión para subir de rango más rápido.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <canvas id="gameCanvas"></canvas>
+      <div id="hud" class="hud">
+        <div class="hud-top glass">
+          <div><b id="roomTitle">Sala</b><small id="mapTitle">Mapa</small></div>
+          <div class="score"><span class="blue" id="blueScore">0</span><i>VS</i><span class="red" id="redScore">0</span></div>
+          <div class="portal"><span id="portalScore">0%</span><small id="waveLabel">Oleada 1</small></div>
+        </div>
+        <div class="hud-bottom glass">
+          <div class="bars"><div class="hp"><i id="hpBar"></i></div><div class="ammo"><i id="ammoBar"></i></div></div>
+          <div class="cooldowns"><span id="dashCd">Dash</span><span id="abilityCd">Habilidad</span><span id="weaponName">Pulse AR</span></div>
+        </div>
+        <div id="killFeed" class="kill-feed"></div>
+        <div id="minimap" class="minimap glass"><canvas id="miniCanvas"></canvas></div>
+        <div id="scoreboard" class="scoreboard glass hidden"><h3>Ranking de sala</h3><table><thead><tr><th>Jugador</th><th>K</th><th>D</th><th>XP</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+        <div id="chatBox" class="chat glass"><div id="chatLog"></div><form id="chatForm"><input id="chatInput" maxlength="120" placeholder="Enter para chatear" /></form></div>
+        <button id="leaveGame" class="leave-btn">Salir al Hub</button>
+      </div>
+      <div id="pauseOverlay" class="pause-overlay glass hidden"><h2>Pausa</h2><p>La partida online sigue activa. Cambiá ajustes rápidos o volvé al hub.</p><button id="resumeBtn" class="primary">Volver</button><button id="pauseLeaveBtn" class="secondary">Salir al Hub</button></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

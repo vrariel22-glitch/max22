@@ -1,0 +1,17 @@
+{
+  "name": "neon-rift-arena",
+  "version": "1.0.0",
+  "description": "Juego web online con salas, amigos, bots, ranking y progreso largo. Listo para GitHub y Render.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["game", "multiplayer", "websocket", "canvas", "render", "github"],
+  "author": "Neon Rift Team",
+  "license": "MIT"
+}
